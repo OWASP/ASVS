@@ -2119,7 +2119,7 @@
             {
               "Shortcode": "V13.1.3",
               "Ordinal": 3,
-              "Description": "Verifique se a documentação da aplicação define estratégias de gestão de recursos para todos os sistemas externos ou serviços que utilizar (ex., banco de dados, manipuladores de arquivos (file handles), threads, conexões HTTP). Isso deve incluir os procedimentos de liberação de recursos, configurações do timeout, as formas de tratamento das falhas, e, onde existir lógica de repetição implementada, especificar os limites de repetição, atrasos (delays) e os algoritmos back-off. Para operações de request–response síncronas usando HTTP isso deve obrigar o uso de pequenos timeouts (limites de tempo) e proibir as repetições (retries), ou impô-las usando fortes limitações para prevenir as cascatas de atrasos e a exaustão de recursos.",
+              "Description": "Verifique se a documentação da aplicação define estratégias de gerenciamento de recursos para todos os sistemas ou serviços externos que utiliza (ex., bancos de dados, manipuladores de arquivos (file handles), threads, conexões HTTP). Isso deve incluir procedimentos de liberação de recursos, configurações de timeout, tratamento de falhas e, onde houver lógica de repetição (retry) implementada, a especificação de limites de repetição, atrasos (delays) e algoritmos de back-off. Para operações síncronas de requisição e resposta (request–response) via HTTP, isso deve exigir timeouts curtos e desativar as repetições ou limitá-las rigorosamente, a fim de evitar atrasos em cascata e o esgotamento de recursos.",
               "L": "3"
             },
             {
@@ -2138,37 +2138,37 @@
             {
               "Shortcode": "V13.2.1",
               "Ordinal": 1,
-              "Description": "Verifique se as comunicações entre os componentes de backend da aplicação, os quais não suportam mecanismos padrões relativos as sessões com usuários, estão autenticadas. Isto engloba as APIs, camadas de dados e middlewares. A autenticação necessita operar com o uso de contas individuais dos serviços, tokens temporários, e métodos de autenticações baseadas com o emprego de certificados ao invés do emprego inalterável (estático) nas credenciais usadas como, por exemplo: senhas, chaves das APIs, compartilhamento das contas e privilégios que foram outorgados de acessos contínuos.",
+              "Description": "Verifique se as comunicações entre os componentes de backend da aplicação que não suportam o mecanismo padrão de sessão de usuário da aplicação, incluindo APIs, middleware e camadas de dados, são autenticadas. A autenticação deve usar contas de serviço individuais, tokens de curta duração ou autenticação baseada em certificados, e não credenciais imutáveis, como senhas, chaves de API ou contas compartilhadas com acesso privilegiado.",
               "L": "2"
             },
             {
               "Shortcode": "V13.2.2",
               "Ordinal": 2,
-              "Description": "Verifique se a comunicação entre componentes das aplicações que rodam como aplicações tipo de servidor final (backend) entre os que figuram a execução de camadas relativas a operação de sistema em si do computador (SO - serviços do operating system local), APIs, middlewares e níveis referentes à dados e transações, ocorrem adotando as configurações das contas empregando a norma da utilização do princípio do menor privilégio, correspondente ao necessário para operar normalmente.",
+              "Description": "Verifique se as comunicações entre os componentes de backend da aplicação, incluindo serviços locais ou do sistema operacional, APIs, middleware e camadas de dados, são realizadas com contas que possuem apenas os privilégios mínimos necessários.",
               "L": "2"
             },
             {
               "Shortcode": "V13.2.3",
               "Ordinal": 3,
-              "Description": "Verifique se, sempre no evento que requer utilização ou submissão com credenciais relativas a qualquer prestação e aceitação relativas aos serviços (autenticação de sistema), o valor enviado para e processado referente na conta de um \"consumidor\", de maneira e formas alguma for a credencial fornecida a de configuração de tipo padronizada de instalação sem mudanças anteriores (por ex: raiz/raiz ou, seja root/root admin/admin).",
+              "Description": "Verifique se, quando uma credencial precisa ser usada para autenticação de serviço, a credencial utilizada pelo consumidor não é uma credencial padrão (ex., root/root ou admin/admin).",
               "L": "2"
             },
             {
               "Shortcode": "V13.2.4",
               "Ordinal": 4,
-              "Description": "Verifique se ocorre utilização formal por lista explícita das definições aceitáveis para permitir com restrição positiva de aprovação para definir listas normais (allowlists) o apontamento referente de forma exata de e/ou apontando todos/todos os domínios referentes (e sistemas ou fontes de acessos) do qual o processo externo foi configurado por regras permitindo a aprovação contínua sobre as ações na rede as quais são tratadas internamente e autorizadas a enviar ligações diretas do processamento inicial provenientes delas mesmas originárias (isto é para conexões geradas internamente indo pra fora: \"outbounds requests\"). Isto tem de cobrir chamadas relacionadas para os transportes relativas transferências com fluxos (data loads, APIs)  ou  para requisição aos usos dos arquivos externos. A técnica dessa lista aceita poderá ocorrer no nível próprio restrito por programa através da aplicação, na estrutura através do próprio HTTP-Server (webserver de fronteira/camadas de roteamento), pelo nível lógico nas interfaces relativas as portas da rede/firewalls e também com junções complexas contendo intersecção entre múltiplos métodos em variadas divisões de processamento.",
+              "Description": "Verifique se uma lista de permissões (allowlist) é usada para definir os recursos ou sistemas externos com os quais a aplicação tem permissão para se comunicar (ex., para requisições de saída (outbound requests), cargas de dados ou acesso a arquivos). Essa allowlist pode ser implementada na camada da aplicação, no servidor web, no firewall ou por uma combinação de diferentes camadas.",
               "L": "2"
             },
             {
               "Shortcode": "V13.2.5",
               "Ordinal": 5,
-              "Description": "Verifique se as configurações referentes as normas para acesso a servidor central com suporte à rede da camada web possuam estritamente o emprego por de intersecção da adoção para que todos/todos componentes operando a comunicação operem uma estrita validação baseados em lista que contenham os mapeamentos definidos que possam aceitar a efetuação (aprovadas/allowlisted) quanto para as ordens relativas originadas pelas requisições como também aceitar trâmites provindos à carga referida relativas de documentos externos ou outros suportes referentes.",
+              "Description": "Verifique se o servidor web ou de aplicação está configurado com uma allowlist de recursos ou sistemas para os quais o servidor pode enviar requisições ou dos quais pode carregar dados ou arquivos.",
               "L": "2"
             },
             {
               "Shortcode": "V13.2.6",
               "Ordinal": 6,
-              "Description": "Verifique se, para onde as rotinas referentes à transações operacionais do programa façam conectividade apontada para fontes terceiras a outros subsistemas alheios, o projeto observe com obediência de todas definições expostas publicamente nos termos já acordados referidos no manual sobre conexões para configuração padronizada referente. Estas obrigações impõem, que obedeçam: os parâmetros com máxima cota dos volumes aceitos e as paralizações conjuntas em chamadas aceitáveis para concorrência de múltiplos clientes; adoções operacionais referente no sentido ao atingir no qual limite de carga se aproxima; comportamentos adotados em limites operantes com base restritiva ao atrasos impostos com tempo máximo na qual uma espera será encerrada em timeout com resposta final com falha (connection timeouts); adoção finalizada referentes às adoções dos mecanismos perante tentativas extras posteriores contidas referentes nos processos nas definições aplicadas das lógicas e tratamentos à contínuas repetições com base sobre de rotinas da \"estratégias nos retries\".",
+              "Description": "Verifique se, quando a aplicação se conecta a serviços distintos, ela segue a configuração documentada para cada conexão, como o número máximo de conexões paralelas, o comportamento ao atingir o máximo de conexões permitidas, os timeouts de conexão e as estratégias de repetição (retry).",
               "L": "3"
             }
           ]
@@ -2181,25 +2181,25 @@
             {
               "Shortcode": "V13.3.1",
               "Ordinal": 1,
-              "Description": "Verifique se um sistema e procedimentos criados pra fazer guarda referidas das soluções perante os controles referentes as regras de acesso seguras para operar as chaves como as relativas e exemplificadas por meio aos sistemas para cofres a chaves operacionais e a controle as restrições ao acessos de criação são executados nos serviços na gestão relativas sobre proteção e manuseios controlados para assegurar a construção e guarda de segredos no processamento no servidor local das chamadas e de processos referidos do lado-backend da programação contendo segredos com proteções e salvaguardas nos destrancamentos. Entre esses dados incluem: as bases sensíveis com acesso sob formato tipo em senha codificadas restritas; os chaves de algoritmos; os componentes essenciais com as ligações com parâmetros às baseadas transacionadas para servidores no exterior alheios; senhas dinâmicas criadas em processos de seeds de código-aleatório das formas usadas pela validade nos testes do modo do tempo das chamadas nos TOTPS. A verificação impõe: Em situações nas quais dados são vitais, segredos deverão continuar omitidos na adoção dos locais perante arquivos abertos durante manipulações operacionais feitas referidas a bases nos próprios projetos no repasse as operações à nível de desenvolvimento como em bibliotecas no controle centralizados, no que se estenda até os conteúdos formados em pacotes e entregues criados nos \"builds/artifact\". Um projeto, ao atingir as especificações relativas em padrão final de enquadro no grau para nível da matriz em certificação na base L3 precisará por de padrão empregar referidos aparelhos exclusivos a execução dos suportes em \"aparelhos criados sob níveis das estruturas fisicamente separados por peças isoladas e fechadas via hardware\" da forma a qual define uma categoria e classes das configurações nos \"Modelos Físicos Em Hardwares Seguros- HSM - hardware Security Modules\"",
+              "Description": "Verifique se uma solução de gerenciamento de segredos, como um cofre de chaves (key vault), é usada para criar, armazenar, controlar o acesso e destruir com segurança os segredos de backend. Isso pode incluir senhas, material de chaves, integrações com bancos de dados e sistemas de terceiros, chaves e sementes (seeds) para tokens baseados em tempo, outros segredos internos e chaves de API. Os segredos não devem ser incluídos no código-fonte da aplicação nem nos artefatos de build. Para uma aplicação L3, isso deve envolver uma solução baseada em hardware, como um HSM.",
               "L": "2"
             },
             {
               "Shortcode": "V13.3.2",
               "Ordinal": 2,
-              "Description": "Verifique se todos modelos e configurações nas ações com permissões referidas às leituras das rotinas nas proteções aos registros mantidos referenciando chaves sensíveis sigam obrigatoriamente a adoção as restrições com a normatização fundamentadas ao padrão contido pelas diretrizes baseadas nas doutrinas referente ao Princípio Dos Menores e Mínimos Privilégios (least privilege).",
+              "Description": "Verifique se o acesso aos ativos secretos adere ao princípio do menor privilégio (least privilege).",
               "L": "2"
             },
             {
               "Shortcode": "V13.3.3",
               "Ordinal": 3,
-              "Description": "Verifique se, perante a necessidade e momento os quais todas atuações as quais utilizem de bases referentes de lógica de uso por códigos-aleatórios (criptográficas) serão transacionadas exclusivamente, sempre sendo iniciadas rodando através unicamente do meio isolado pelas zonas e setores restritos, através módulos referidos por meio seguro, utilizando os suportes referentes para as execuções (de modos tais através do qual referimos à uso referidos ao \"Vault\" / cofres na nuvem e modelos físicos como aos \"hardware security modules/ HSM\"), cuja obrigação do seu controle nas diretrizes nos processos deverão operar na coordenação perante os registros sigilosos ao resguardo do formato sigiloso sob proteções a vazamentos, aos acessos com intenção quebra e ou acesso de perdas operacionais relativas os dados das senhas e chaves que ocorram aos âmbitos os quais transacionam no mundo \"exterior\", além fronteiras perante estas as barreiras de módulo das garantias as manutenções contidas nas seguranças.",
+              "Description": "Verifique se todas as operações criptográficas são realizadas usando um módulo de segurança isolado (como um cofre (vault) ou um módulo de segurança de hardware (HSM)) para gerenciar e proteger com segurança o material de chaves contra exposição fora do módulo de segurança.",
               "L": "3"
             },
             {
               "Shortcode": "V13.3.4",
               "Ordinal": 4,
-              "Description": "Verifique se as orientações para adoção referente do registro ao armazenamento perante códigos chaves (segredos) possuam em si no momento da elaboração em sistema com datas as quais estipulem regras referentes os quais as senhas de sistema embutidas se perderão valor de validações através regras com tempo limitador final expostos e cujas validações operacionais farão as manutenções gerando as atualizações cíclicas operantes (rotating) da mesma maneira referidas e impostas de formato ao obedecer fielmente as bases com exigências apontadas publicamente referenciadas nos meios disponíveis nos guias formais e regulamentos operacionais pela as bases referentes as políticas internas referentes através as documentações contidas na aplicação respectiva.",
+              "Description": "Verifique se os segredos são configurados para expirar e serem rotacionados com base na documentação da aplicação.",
               "L": "3"
             }
           ]
@@ -2212,43 +2212,43 @@
             {
               "Shortcode": "V13.4.1",
               "Ordinal": 1,
-              "Description": "Verifique se a aplicação opera na inicialização e contínuo serviço operacional (deployed) perante bases com condições das publicações originadas e isentas de processos contendo as transferências nos acompanhamentos gerados nas cópias sobre qualquer e relativas, provindas na sua extensão de todo base referida nas estruturas operantes em conjunto contendo embutidos aos originais metadados da engenharia que suportam o software a partir do processo de originais e bases que compões do controle da codificação primária da versões com referidas formas que englobam repositório contidos embutidas através do repasses as cópias do servidor por diretórios com arquivos através do padrão.git as quais através uso pelas extensões as de tipo das bases operacionais.svn  ou na falha referente que esta falha se faça embutir; na obrigações das presenças a qual estas informações a que estiverem publicadas: na configuração com publicações estas presenças devem operar através configurações as quais elas farão bases cujas restrições referidas a formas em publicações inalcançáveis com proibições as formas abertas pra redes referidas exteriores como nas proibições diretas de processamentos referentes através do formato base da estrutura de programação e a aplicação contidas de forma em bases na mesma através o próprio servidor operante (à si mesmo).",
+              "Description": "Verifique se a aplicação é implantada (deployed) sem nenhum metadado de controle de versão, incluindo as pastas .git ou .svn, ou de forma que essas pastas fiquem inacessíveis tanto externamente quanto para a própria aplicação.",
               "L": "1"
             },
             {
               "Shortcode": "V13.4.2",
               "Ordinal": 2,
-              "Description": "Verifique se configurações perante aos testes e também nas investigações os processos de correções internas as quais em ambientes através do desenvolvedores referentes através a rotinas referentes relativas o processos no \"modo debug\" do sistema de componentes a que constituem referidos a todos dos locais a programação em todo processo de servidores as qual já se fazem através dos meios nos quais de execução pública e também ativa do sistema em operações contínuas relativas de base a processos perante a \"modo e local no servidores-produções\" estão sendo desligados da atuação do sistema das opções de referidas aplicações (disabled): essa imposição da técnica visa o combate no contínuo dos acompanhamentos abertos as falhas e relativas ações em exposições não aceitas através aos detalhes dos módulos operacionais contidas gerados provindo referidas características a processos relativas os modos investigações operantes (debugging resources and feature) e das publicações operacionais dos fluxos do processo com extração através detalhes abertos através perante das vazões do sigilo a nível embutidos os quais produzem falhas por fluxos das lógicas de vazamento sobre vazões aos dados os relativas da \"information-leakage\".",
+              "Description": "Verifique se os modos de depuração (debug) estão desativados em todos os componentes nos ambientes de produção, para evitar a exposição de recursos de depuração e o vazamento de informações.",
               "L": "2"
             },
             {
               "Shortcode": "V13.4.3",
               "Ordinal": 3,
-              "Description": "Verifique se estruturas a respeito do nível através as operações no uso com processadores perante publicadores baseados aos provedores online relativas a provedores base web (web-servers), aos mesmos na prestação contínua operacionais referentes dos usuários acessando (clients), não repassam as devoluções relativas as ordens provindas na abertura de informações contendo repasses embutidas referentes aos catálogos ou de visualização relativas as aberturas sobre e das listagens do estrutura base através as navegações sobre árvores aos contendo aos respectivos ao uso nos diretório (direcory-listing) com a exceção aos processo relativas por ordens referidas a definições explícitas contidas através com bases pelas intenções documentadas e planejadas a níveis a aplicações (unless explicitly intended).",
+              "Description": "Verifique se os servidores web não expõem listagens de diretórios (directory listings) aos clientes, a menos que isso seja explicitamente intencional.",
               "L": "2"
             },
             {
               "Shortcode": "V13.4.4",
               "Ordinal": 4,
-              "Description": "Verifique se através as atuações das regras provindas no protocolo padrão da base perante requisições do processador web o emprego as definições usando do tipo do modo HTTP apontado no estilo da comunicação TRACE estão proibidas através recusas a qual eles não possuem o uso em formatos suportado provindo ao níveis das aplicações através do processador central ativo os que no níveis a operação contínua com ambiente público em fase na versão de operações no ambientes de formato modo produtivo-produção para os sistemas. Esta exigência em ação fará proteções contidas a níveis às intenções provindas contra aos ataques a qual produzem vazões do sigilo da níveis e aberturas ao fluxos no referidos baseadas através por vazamentos dos dados que produzem sobre processos das \"information-leakage\".",
+              "Description": "Verifique se o uso do método HTTP TRACE não é suportado em ambientes de produção, para evitar possível vazamento de informações.",
               "L": "2"
             },
             {
               "Shortcode": "V13.4.5",
               "Ordinal": 5,
-              "Description": "Verifique se os componentes relativas dos relatórios referentes à publicações por usos dos repositórios contendo bases os quais fornecem, referidas através os quais detalham dos métodos os repasses no detalhamento a nível aos comandos dos manuais referentes sobre guias a referidos do emprego nos módulos referentes de \"documentações\" do serviços do projetos a processos contidos das operações como através e no exemplos operacionais com chamadas às API baseadas nos setores com atuações restrita do uso relativas ao meio de comunicação do nível local das referidas conexões com a camada por sistemas aos ambientes referentes às redes internas locais -e também relativas aos endereços e também dos nós da estrutura apontadas nas referidas como as terminações de acesso a processos operacionais apontadas nas requisições referidas com o emprego baseados à estrutura referidas a \"pontos de contato à análises de métrica operacional - endpoints de observações ou monitoring (monitoring endpoints) das requisições- continuem contidos na segurança a blindadas ao formatos restritos aos quais não operarão baseados as devoluções relativas na exibição por meio e formas ao formatos não expostos nas redes públicas, baseadas as exceções apenas dos processos em rotinas relativas referidas as ordens intencionalmente e, criadas, expressamente de uso provindo explícita de e formal intencionalmente.",
+              "Description": "Verifique se a documentação (como a de APIs internas) e os endpoints de monitoramento não são expostos, a menos que isso seja explicitamente intencional.",
               "L": "2"
             },
             {
               "Shortcode": "V13.4.6",
               "Ordinal": 6,
-              "Description": "Verifique se a aplicação não faz divulgações sobre detalhes que fornecem baseadas de acesso nas versões contidas ao nível aos referidos sobre informações das edições ou atualizações no suporte através as instalações sobre números referidos às datas nas informações precisas baseadas na relativas aos componente no processo interno nos que atuem nos sistemas e processos os quais trabalham na camadas a bases operantes das atuações relativas aos fundos do projetos (backend).",
+              "Description": "Verifique se a aplicação não expõe informações detalhadas de versão dos componentes de backend.",
               "L": "3"
             },
             {
               "Shortcode": "V13.4.7",
               "Ordinal": 7,
-              "Description": "Verifique se a estrutura os quais controlam aos setores da camadas os processadores relativas contidos ao referidos aos ambientes por servidores com emprego do padrão da linguagem nos protocolos das provedoras web (web tier) operem baseados através das regras contendo parametrização de configurações que os estipulam as relativas normas cuja função atuará por processos no fornecimentos a serviços contendo a aceitações restritas apenas para entrega relativas as permissões contidas, em processos de serviços contendo em arquivos referidas de um modo a base específica relativas as regras às correspondentes restritas e restrições apenas com aceitações correspondentes e de uso relativas de terminações por sufixos no final a processos específicos referentes, com as as extensões com a função em arquivos permitidos definidos para proibir ao processo e devolução provindas e não repassar devolução indesejadas que em perdas sem que tenham a níveis e formato da forma de processos relativas com falhas em informações vazadas; falhas provindas do código aos originais arquivos a que contenham código fontes e perdas das aberturas por configurações internas do local no servidores.",
+              "Description": "Verifique se a camada web (web tier) está configurada para servir apenas arquivos com extensões específicas, a fim de evitar o vazamento não intencional de informações, configurações e código-fonte.",
               "L": "3"
             }
           ]
@@ -2376,31 +2376,31 @@
             {
               "Shortcode": "V15.1.1",
               "Ordinal": 1,
-              "Description": "Verifique se a documentação da aplicação define janelas de tempo de remediação baseadas em risco referentes nas atuações nas as versões baseadas a vulnerabilidades e na forma do controle da documentação relativas provindas nos arquivos em atualizações pelas quais afetam bibliotecas e os usos no geral e também provindas em e relativas em componente terceiro as que contenham referências perante vulnerabilidades, isto visando o ato em e relativas mitigações as relativas aos quais visam as mitigações com redução através minimização provindos nas consequências base aos usos dessas e na forma do processo através aos riscos com danos e perdas aos oriundos no processo e componentes as bases dos processos referentes.",
+              "Description": "Verifique se a documentação da aplicação define prazos de correção baseados em risco para as versões de componentes de terceiros com vulnerabilidades e para a atualização de bibliotecas em geral, a fim de minimizar o risco proveniente desses componentes.",
               "L": "1"
             },
             {
               "Shortcode": "V15.1.2",
               "Ordinal": 2,
-              "Description": "Verifique se há processos referidos do qual baseiam no catálogo do tipo em inventário como em sistemas com listas através as referências operacionais base com listagens em arquivos de e materiais com bases referidas as do projeto das bibliotecas contendo aos códigos ou base das relativas dos uso nas listagens através ao (Software Bill of Materials - SBOM), as quais operem a gestão e manutenção a e e aos com o e o controle no registro sob todas referidas bibliotecas (de terceiro) as quais são transacionadas no fluxo referentes por utilidades na uso das ações correntes, isso referenciando o conjunto nas as confirmações aos processos com verificação a que as origens dessas ferramentas a componentes tenham o repasses aos através as origens na de depósitos do padrão referidos base (repositories) operadas confiavelmente sob prévias e de definições as referentes bases de confiáveis manutenções as atuações contínuas (continually maintained).",
+              "Description": "Verifique se um catálogo de inventário, como uma lista de materiais de software (Software Bill of Materials - SBOM), é mantido para todas as bibliotecas de terceiros em uso, incluindo a verificação de que os componentes vêm de repositórios predefinidos, confiáveis e continuamente mantidos.",
               "L": "2"
             },
             {
               "Shortcode": "V15.1.3",
               "Ordinal": 3,
-              "Description": "Verifique se a documentação da aplicação identifica funcionalidades que consomem tempo ou exigem muitos recursos. Isso deve incluir maneiras de evitar a perda de disponibilidade devido ao uso excessivo dessa funcionalidade e evitar uma situação em que construir uma resposta leve mais tempo do que o tempo limite (timeout) de resposta ao consumidor. As defesas possíveis podem incluir o processamento assíncrono, uso de filas e imposição nos limites sobre os processos executados no formato os processos ocorrem paralelos (parallel processes) e sob cota em processos definidos por a um processo e níveis referentes a e no máximo limitadas referida \"por usuários\" por cliente e níveis as taxas totais através o funcionamento e referentes de \"aplicações inteiras globais (per application)\".",
+              "Description": "Verifique se a documentação da aplicação identifica funcionalidades que consomem muito tempo ou exigem muitos recursos. Isso deve incluir como evitar a perda de disponibilidade devido ao uso excessivo dessa funcionalidade e como evitar uma situação em que a construção de uma resposta leve mais tempo do que o timeout do consumidor. As defesas possíveis podem incluir processamento assíncrono, uso de filas e limitação de processos paralelos por usuário e por aplicação.",
               "L": "2"
             },
             {
               "Shortcode": "V15.1.4",
               "Ordinal": 4,
-              "Description": "Verifique se a documentação da aplicação destaca bibliotecas terceiras a quais com avaliação da gestão de processo operem a serem classificadas a apontamentos com riscos de componentes aos referidos na classe no grupo ao nível \"componentes de riscos\".",
+              "Description": "Verifique se a documentação da aplicação destaca as bibliotecas de terceiros consideradas \"componentes de risco\" (risky components).",
               "L": "3"
             },
             {
               "Shortcode": "V15.1.5",
               "Ordinal": 5,
-              "Description": "Verifique se a documentação da aplicação destaca partes do sistema a aplicação na que a uso no modelo na que atua com o operações através o uso dos processos perante base aos de modelos com as \"funcionalidades perigosas (dangerous functionality)\" são estarem referidas.",
+              "Description": "Verifique se a documentação da aplicação destaca as partes da aplicação em que \"funcionalidade perigosa\" (dangerous functionality) é utilizada.",
               "L": "3"
             }
           ]
@@ -2413,31 +2413,31 @@
             {
               "Shortcode": "V15.2.1",
               "Ordinal": 1,
-              "Description": "Verifique se a aplicação a apenas a a nas com de nas contém dos os e componentes nas na formas em com que a não a de e de o violaram os limites estipulados e as métricas o do no a os que do sobre contidas a nas do relativas as o das relativas os cronograma do e e as no prazos do na documentação nas sobre relativas no atualizações de bases nas na nos em atualizações com e da com formas em remediação.",
+              "Description": "Verifique se a aplicação contém apenas componentes que não ultrapassaram os prazos documentados de atualização e correção.",
               "L": "1"
             },
             {
               "Shortcode": "V15.2.2",
               "Ordinal": 2,
-              "Description": "Verifique se a aplicação implementou relativas a o do e com formas de a nas do da proteções e a sobre defesas da em as no as contidas contra a o com perdas aos relativas nas no a da provindas de da de da perdas as em nas do formas e de as na das perdas os de de na disponibilidade e as a provindas devido ao a uso a da em na em relativas a à e as na na forma com uso com das as funcionalidades a qual com operam o no atuações a consumam de grandes proporções da de e do tempo a na ou a no ou as e que exijam das os a em formas em grandes os na os com e e no da e e as de exigentes grandes em de em consumo de formas de com na nas consumo nas sobre recursos e do a na de e relativas aos de os o da na ao de a e a e de o uso os decisões o da as a os com do das em de da em sobre nas a da em relativas na com base relativas na em das em a os documentadas a as e na formas em no das sobre de na e em a na a na documentadas as nas do do as de as com da em as a na a de no com os de das e a de a no e do a na da e e a na em de as em sobre o e com estratégias com e de e e a na a e e e.",
+              "Description": "Verifique se a aplicação implementou defesas contra a perda de disponibilidade causada por funcionalidades que consomem muito tempo ou exigem muitos recursos, com base nas decisões e estratégias de segurança documentadas para isso.",
               "L": "2"
             },
             {
               "Shortcode": "V15.2.3",
               "Ordinal": 3,
-              "Description": "Verifique se o de as em ambiente a a da no do em produção a e do de e contém da nas apenas as a da o de e com a na de nas de a com a no funcionalidades de com a na as que de e e em nas em são de e com a e do e da a a e exigidas na nas com e e nas e para do de que do a a a na e o em com de as da em a em do e a da nas de a a a na a e na aplicação a e a da a a nas com e nas a a funcionar de a a e as a com o em com e não e de na de na de de expõe e nas a de e a de e funcionalidades com de e a do as a o de em com na a as a a nas do e e as em e estranhas a a e do e a a de e do as e do e a as e a as do e de o a e (extraneous a a a a functionality) de e na da a o como a na as as e nas e códigos a de a a teste as nas a a e e a e a e e a as e e as e o e a (test a e de code) e nas a na as com em a trechos as a as a e nas as as as na de na e de a a de exemplo a na de a (sample as do a a snippets) e a as as e a nas e o a e e de a e a as de do funcionalidades do e de de a e de a desenvolvimento a de a a.",
+              "Description": "Verifique se o ambiente de produção inclui apenas as funcionalidades necessárias para o funcionamento da aplicação e não expõe funcionalidades estranhas (extraneous functionality), como código de teste, trechos de exemplo (sample snippets) e funcionalidades de desenvolvimento.",
               "L": "2"
             },
             {
               "Shortcode": "V15.2.4",
               "Ordinal": 4,
-              "Description": "Verifique se na e de os na a de componentes de na de e terceiros na as na e e de na as todas as de as a na de a a de a na as na a as suas dependências do a da a a a transitivas na as são as e de a na na a nas incluídas na as a do na a de repositório da da a de de de a e de esperado na a a as de as seja de a a de a de de e e de ele e de as da as da da internamente de na da a da a na a de e e de a na na de propriedade a e da as da a da as ou a a da na uma da da a e a fonte na a de externa a e as e que a não do a de da há da as as da as e a na na as do as as de a a de risco da a as de a da a da de de de a um as a da as a a ataque as a as de da da a de a e de as da confusão a de a de a da da de a dependência a as de a.",
+              "Description": "Verifique se os componentes de terceiros e todas as suas dependências transitivas são incluídos a partir do repositório esperado, seja de propriedade interna ou uma fonte externa, e se não há risco de um ataque de confusão de dependência (dependency confusion).",
               "L": "3"
             },
             {
               "Shortcode": "V15.2.5",
               "Ordinal": 5,
-              "Description": "Verifique se da as da a da as aplicação de de as e as de implementa da de as da de a de as as proteções do de da de adicionais da em da a da as a torno da a de as da de as a da partes as as da de as as da as da a a a de aplicação a da que de de a a as as as de as a da a são a a de de as as as a a documentadas de a a as como as a da as a as as contendo da de da a de de a a as as a as \"funcionalidade as as as as perigosa\" a as as de a de a ou as a a as de usando a a a as bibliotecas as as as de as a a de de de terceiros da as de as as as as as consideradas as de as de a as as \"componentes a as de a de a de risco\". a da as as as de as de Isso da as as a pode de as as a as da incluir as a as as técnicas as as de a a as de a como da as as a a sandboxing, da as a a a da encapsulamento, a as a as as conteinerização da a as as da as da as a as a as ou as da a a a as as a a isolamento as a as a a de de de de nível de da as a a rede as as de de as da a da a para da as de as de a a a as de as da atrasar as de de da a a as e as da a da de a de da a deter da as a a de de de da a atacantes a de de a da de de a de de que a a a a da as de de a a as as de da da comprometem a as de de da as da a de da da uma de da a da de da da de a de de da de parte da de as as da as da da a de de as as da as a uma as as da de a de da de as aplicação da a da da a de de de de a pivotar de de a de da as da as da da as de para as a as as a a de a as outro a as as a da as de de as lugar de da de a da as da a de a as a da a de da da da a as as a na a de de da as de de de da de de da de de da da a aplicação da da a de as a as de as da de de da a as.",
+              "Description": "Verifique se a aplicação implementa proteções adicionais em torno das partes da aplicação documentadas como contendo \"funcionalidade perigosa\" ou que utilizam bibliotecas de terceiros consideradas \"componentes de risco\". Isso pode incluir técnicas como sandboxing, encapsulamento, conteinerização ou isolamento em nível de rede, para retardar e dificultar a ação de atacantes que comprometam uma parte da aplicação e tentem pivotar para outras partes dela.",
               "L": "3"
             }
           ]
@@ -2631,7 +2631,7 @@
             {
               "Shortcode": "V16.4.3",
               "Ordinal": 3,
-              "Description": "Verifique se os logs são transmitidos de forma segura para um sistema logicamente isolado e separado para análise, detecção, alerta e encaminhamento (escalation). O objetivo é garantir que, caso a aplicação for invadida, os logs não sejam comprometidos.",
+              "Description": "Verifique se os logs são transmitidos com segurança para um sistema logicamente separado, para análise, detecção, alerta e escalonamento (escalation). O objetivo é garantir que, se a aplicação for violada, os logs não sejam comprometidos.",
               "L": "2"
             }
           ]
@@ -2644,25 +2644,25 @@
             {
               "Shortcode": "V16.5.1",
               "Ordinal": 1,
-              "Description": "Verifique se uma mensagem genérica é retornada ao consumidor perante as falhas quando ocorre um erro inesperado e de impacto na segurança, garantindo assim nenhuma exposição nos dados sensíveis do sistema interno (ex: como stack traces, comandos em queries, senhas chaves dos sistemas de processos, e os tokens em aberto).",
+              "Description": "Verifique se uma mensagem genérica é retornada ao consumidor quando ocorre um erro inesperado ou sensível à segurança, garantindo que nenhum dado sensível interno do sistema seja exposto, como stack traces, consultas (queries), chaves secretas e tokens.",
               "L": "2"
             },
             {
               "Shortcode": "V16.5.2",
               "Ordinal": 2,
-              "Description": "Verifique se a aplicação continuará a atuar e no processamento em modos segurança perante os eventos das falhas através os acessos na bases dos recursos os de formatos externo e/ou externos a, e no o através a exemplo das chamadas aos os na do dos de processos em do padrões na (patterns) nas das sobre de as os do e com as nos referidos de a no como os a em as os do de de do e \"circuit a e a de do breakers\" a e na (disjuntores de de da circuitos) as a ou de de em de a degradação e e a harmoniosa da do de (graceful o da degradation).",
+              "Description": "Verifique se a aplicação continua a operar com segurança quando o acesso a recursos externos falha, por exemplo, usando padrões (patterns) como disjuntores (circuit breakers) ou degradação controlada (graceful degradation).",
               "L": "2"
             },
             {
               "Shortcode": "V16.5.3",
               "Ordinal": 3,
-              "Description": "Verifique se a aplicação a a o falha o e a as e e de da da de da de forma as de da de a de de a harmoniosa a o de a de da a e a segura a de da as da (fails e as e as de gracefully da e a de and a as de de securely), as de a a o incluindo as a as o de quando a as e da a a ocorre o a a as uma a a as da a e de a exceção, o de e a da da da prevenindo da de a as a da condições de da as a da o a de da a da de da \"fail-open\" o da da (falhar a da de de de a de de e de aberto) e a de da as de de como da e a a o a da de processar a de a a as uma da a a a transação de as da a da as apesar a de as de as a da dos de a de da da erros o de de as as resultantes a e da as da a da a lógica de de a da as de de da a a validação da a da as.",
+              "Description": "Verifique se a aplicação falha de forma controlada e segura (fails gracefully and securely), inclusive quando ocorre uma exceção, prevenindo condições de fail-open (falha aberta), como o processamento de uma transação apesar de erros resultantes da lógica de validação.",
               "L": "2"
             },
             {
               "Shortcode": "V16.5.4",
               "Ordinal": 4,
-              "Description": "Verifique se a a a um a a de da de manipulador o a de de a a da as de o as erro a e da as as \"de a da as de da as da última o de a da da as de as da a instância\" a de de de a as de as (last as a de de as as da as resort) de as de as as as a é as a de a da as de definido da o a a o o que a de de de as as as irá a da a as as capturar da de a a de da as as todas de da as de as a a de de as a da a exceções o a de as de as as de de as da a as não de de da a da de a tratadas. de as de a a de Isto a as da a é a a o as as a a da de a tanto a de de as as a de para as as a de a evitar a a a de de a de as as de a a de de da perder de o de a da da da a as da a detalhes da a a de a do de a a o de da de da a de de as da a as de erro o a da as as da as da que a as as as de as a as de da de devem a de a de de a ir da as da da da de de a de a as de de para da da da de de os o as de arquivos de da de da da de da log, de a de de o a de de e as as a quanto a as da da de as as para as de de de a a as a a de a as as de a garantir as de a as da a que as a da as da a de da da de a um de da a o erro da da da de as de de a a a as as as não de de as a a de o derrube as da a o de o de as as a da da de de todo de da da de de de o as da a de da da a de de de da a processo da a a as de de as da as a as as as a de aplicação, a de de da de o da a a as a a de levando da a da as a da de a de de de da uma da de a as a a de de perda a da de da a as de as a as da de de as disponibilidade a a as a a as da de as a.",
+              "Description": "Verifique se um manipulador de erros de \"última instância\" (last resort) é definido e captura todas as exceções não tratadas. Isso serve tanto para evitar a perda de detalhes de erro que devem ir para os arquivos de log quanto para garantir que um erro não derrube todo o processo da aplicação, levando a uma perda de disponibilidade.",
               "L": "3"
             }
           ]
@@ -2708,43 +2708,43 @@
             {
               "Shortcode": "V17.2.2",
               "Ordinal": 2,
-              "Description": "Verifique se o servidor de mídia está configurado para utilizar e suportar as cipher suites aprovadas pelo Datagram Transport Layer Security (DTLS) e um perfil seguro de proteção para a Extensão DTLS a fim de estabelecer as chaves pro Secure Real-time Transport Protocol (DTLS-SRTP).",
+              "Description": "Verifique se o servidor de mídia está configurado para usar e suportar cipher suites aprovadas do Datagram Transport Layer Security (DTLS) e um perfil de proteção seguro para a Extensão DTLS de estabelecimento de chaves do Secure Real-time Transport Protocol (DTLS-SRTP).",
               "L": "2"
             },
             {
               "Shortcode": "V17.2.3",
               "Ordinal": 3,
-              "Description": "Verifique se a autenticação do Secure Real-time Transport Protocol (SRTP) é checada no servidor de mídia com objetivo de prevenir aos ataques com Injeção da Real-time Transport Protocol (RTP) resultem base perante à seja tanto no formato numa criação com situação relativa em Negações dos Serviços e nas inclusão maliciosa através das inserções referentes de conteúdos de mídias base vídeo ou de áudio dentro aos contínuos percursos provindas das transmissões operadas do sistema aos fluxos contínuos nas mídias originais e legitimas (media streams).",
+              "Description": "Verifique se a autenticação do Secure Real-time Transport Protocol (SRTP) é verificada no servidor de mídia, para evitar que ataques de injeção de Real-time Transport Protocol (RTP) levem a uma condição de negação de serviço ou à inserção de mídia de áudio ou vídeo nos fluxos de mídia (media streams).",
               "L": "2"
             },
             {
               "Shortcode": "V17.2.4",
               "Ordinal": 4,
-              "Description": "Verifique se o servidor de mídia consegue atuar e proceder processando nas execuções aos fluxos operantes com e perante tráfegos recebidos das chamadas através contínuas nas transmissões as mídias ao deparar os pacotes através os formatos inválidos através falhas malformados com proveniências usando Secure Real-time Transport Protocol (SRTP).",
+              "Description": "Verifique se o servidor de mídia consegue continuar processando o tráfego de mídia recebido ao encontrar pacotes Secure Real-time Transport Protocol (SRTP) malformados.",
               "L": "2"
             },
             {
               "Shortcode": "V17.2.5",
               "Ordinal": 5,
-              "Description": "Verifique se o servidor de mídia tem base operacional operante as quais possibilitem as execuções processando a níveis aos fluxos e as atividades através tráfegos a chamadas contínuas recebidas perante e através ao ataques com eventos por baseados na contínuas envios sucessivos nas bases às inundações (flood) contendo formatos nos chamadas feitas operados contendo a níveis por pacotes usando pelo protocolo tipo e formato por meio do Secure Real-time Transport Protocol (SRTP) os mesmos, através remessas que atestam sendo provindos dos usuários classificados base legítimos.",
+              "Description": "Verifique se o servidor de mídia consegue continuar processando o tráfego de mídia recebido durante uma inundação (flood) de pacotes Secure Real-time Transport Protocol (SRTP) de usuários legítimos.",
               "L": "3"
             },
             {
               "Shortcode": "V17.2.6",
               "Ordinal": 6,
-              "Description": "Verifique se o servidor de mídia atua contendo com bases blindados no servidor onde ele não atue no estado ao formato através da vulnerabilidade em condições de vulnerabilidade em corrida \"ClientHello\" associados e com o tipo da falha das base operantes com atuações de Datagram Transport Layer Security (DTLS). E isso o fazendo referenciando a atuação através nas bases contendo confirmações o qual e caso através o banco dos conhecimento a onde constata com dados através referências publicamente com notório os quais ele opere através contendo as falhas ao ambiente, e através o modo onde façam atuações nas checagens testando através e executando com teste o modo da atuações no testes operando base com teste da a vulnerabilidade tipo Race condition (condição de corrida).",
+              "Description": "Verifique se o servidor de mídia não é suscetível à vulnerabilidade de condição de corrida (race condition) \"ClientHello\" no Datagram Transport Layer Security (DTLS), verificando se o servidor de mídia é publicamente conhecido como vulnerável ou realizando o teste de condição de corrida.",
               "L": "3"
             },
             {
               "Shortcode": "V17.2.7",
               "Ordinal": 7,
-              "Description": "Verifique se o mecanismo atuando as quais em processos na forma nas execuções com gravações através vídeos ou na base contendo o uso na formato em do processo a nível contendo gravações de áudio através a embutidas relativas a atuações na base por sistemas do servidores a mídia contenha no formato contendo blindagens operantes a quais permitam a contínua processos em formato na processamentos das contínuas formas nos tráfegos recebidas os operados nas transmissões recebidas referentes as mídias perante atuação provindo sobre e referentes ao baseados nos de inundações em contínuas formas os eventos com contínuas (flood) aos pacotes na base e tipo operando pelo método contendo no pacotes ao através no uso e formato por transmissões a com através Secure Real-time Transport Protocol (SRTP) provindas no atuações vindas no formato perante chamadas ao nível contendo usuários base os formatado legitimados.",
+              "Description": "Verifique se quaisquer mecanismos de gravação de áudio ou vídeo associados ao servidor de mídia conseguem continuar processando o tráfego de mídia recebido durante uma inundação (flood) de pacotes Secure Real-time Transport Protocol (SRTP) de usuários legítimos.",
               "L": "3"
             },
             {
               "Shortcode": "V17.2.8",
               "Ordinal": 8,
-              "Description": "Verifique se o certificado através as base aos relativas de certificações do Datagram Transport Layer Security (DTLS) é submetido em atuações em checagens na através as comparações operando a formas de de avaliações em bases às relativas contra referidas de atributos nas propriedades das e através e aos atributo do padrão Session Description Protocol (SDP) referente com dados na nas em formato da impressão das a níveis ao das fingerprint, atuando com e ao processamento nas interrupções provindas nas atuações nas desliga contendo desativações às através no corte na formato nos no repasse da atuação no a o contínuos baseados operacionais contendo nos envio aos fluxo em transmissões perante chamadas por uso por nas relativas contidas relativas a caso nas checagens atuantes que contarem em as em através do nível referidos as as apontamentos nas falhas referidas, na formas relativas isso contendo o formato do base no objetivo a garantir e assegurar os dados da as atuações das relativas na autenticidades dos envios perante os fluxos relativas as e do transmissões base da contínua e as de mídia relativas do streams.",
+              "Description": "Verifique se o certificado do Datagram Transport Layer Security (DTLS) é verificado em relação ao atributo de impressão digital (fingerprint) do Session Description Protocol (SDP), encerrando o fluxo de mídia se a verificação falhar, a fim de garantir a autenticidade do fluxo de mídia.",
               "L": "3"
             }
           ]
