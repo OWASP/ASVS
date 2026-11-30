@@ -53,6 +53,7 @@ The following tags will be used, their meaning should be should be clear and the
   * `[P:WIDENED]` (A change that provides more validation options for a particular requirement)
   * `[P:DELETED]`
   * `[P:WORDING]`
+  * `[P:GRAMMAR]`
 * Minor tags:
   * `[I:ADDED]`
   * `[I:STRENGTHENED]`
