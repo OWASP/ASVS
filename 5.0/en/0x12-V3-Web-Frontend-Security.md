@@ -28,9 +28,9 @@ This section outlines requirements for securely configuring sensitive cookies to
 
 | # | Description | Level |
 | :---: | :--- | :---: |
-| **3.3.1** | Verify that cookies have the 'Secure' attribute set, and if the '\__Host-' prefix is not used for the cookie name, the '__Secure-' prefix must be used for the cookie name. | 1 |
+| **3.3.1** | [P:WIDENED] Verify that cookies have the 'Secure' attribute set, and a suitable cookie name prefix ('__Host-', '__Host-Http-', '__Http-', '__Secure-') must be used. | 1 |
 | **3.3.2** | Verify that each cookie's 'SameSite' attribute value is set according to the purpose of the cookie, to limit exposure to user interface redress attacks and browser-based request forgery attacks, commonly known as cross-site request forgery (CSRF). | 2 |
-| **3.3.3** | Verify that cookies have the '__Host-' prefix for the cookie name unless they are explicitly designed to be shared with other hosts. | 2 |
+| **3.3.3** | [P:WIDENED] Verify that cookies have the '__Host-' (or '__Host-Http-') prefix for the cookie name unless they are explicitly designed to be shared with other hosts. | 2 |
 | **3.3.4** | Verify that if the value of a cookie is not meant to be accessible to client-side scripts (such as a session token), the cookie must have the 'HttpOnly' attribute set and the same value (e. g. session token) must only be transferred to the client via the 'Set-Cookie' header field. | 2 |
 | **3.3.5** | Verify that when the application writes a cookie, the cookie name and value length combined are not over 4096 bytes. Overly large cookies will not be stored by the browser and therefore not sent with requests, preventing the user from using application functionality which relies on that cookie. | 3 |
 
