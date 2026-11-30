@@ -49,7 +49,8 @@ Tags will start with either:
 The following tags will be used, their meaning should be should be clear and they will be added to the start of the requirement description.
 
 * Patch tags:
-  * `[P:WEAKENED]`
+  * `[P:WEAKENED]` (A change that makes a requirement easier to comply with)
+  * `[P:WIDENED]` (A change that provides more validation options for a particular requirement)
   * `[P:DELETED]`
   * `[P:WORDING]`
 * Minor tags:
