@@ -51,12 +51,12 @@ The following tags will be used, their meaning should be should be clear and the
 * Patch tags:
   * `[P:WEAKENED]` (A change that makes a requirement easier to comply with)
   * `[P:WIDENED]` (A change that provides more validation options for a particular requirement)
-  * `[P:DELETED]`
-  * `[P:WORDING]`
-  * `[P:GRAMMAR]`
+  * `[P:DELETED]` (Requirement removed from the standard)
+  * `[P:WORDING]` (A fix to the requirement that does not change its meaning)
+  * `[P:GRAMMAR]` (A minimal grammatical fix)
 * Minor tags:
-  * `[I:ADDED]`
-  * `[I:STRENGTHENED]`
+  * `[I:ADDED]` (A new requirement previously absent from the standard)
+  * `[I:STRENGTHENED]` (A change that makes the requirement more stringent and may require extra work to comply)
   * `[I:TRANSFORMED]` (This means the meaning has been entirely changed)
   * `[I:MERGED_TO x.y.z ]` (ID defines where the requirement has gone)
   * `[I:MERGED_FROM x.y.z, x.y.w]` (IDs define which requirements have been merged into the current one)
