@@ -65,7 +65,7 @@ class ASVS:
         self.language = language_in
         prefix_char1, prefix_char2, prefix_char1_b = self.get_prefix()
 
-        version_regex = re.compile('Version (([\d.]+){3})')
+        version_regex = re.compile(r'(?:Version|版本) (\d+(?:\.\d+)+)')
         
         for line in open(os.path.join(self.language, "0x01-Frontispiece.md"), encoding="utf8"):
             m = re.search(version_regex, line)
