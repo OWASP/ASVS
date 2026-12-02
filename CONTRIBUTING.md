@@ -153,6 +153,7 @@ If you are interested in creating a translation, here are some pointers for how 
         * [Indonesian](https://github.com/OWASP/ASVS/raw/v5.0.0/5.0/id/)
         * [Arabic](https://github.com/OWASP/ASVS/raw/v5.0.0/5.0/ar/)
         * [Simplified Chinese](https://github.com/OWASP/ASVS/raw/v5.0.0/5.0/zh-cn/)
+        * [Traditional Chinese (Taiwan)](https://github.com/OWASP/ASVS/tree/v5.0.0/5.0/zh-tw/)
         * [Polish](https://github.com/OWASP/ASVS/raw/v5.0.0/5.0/pl/)
 * If the language you are interested in appears, it would be great if you could reach out to the translator to see if you can help them.
 * Often there is work to do in creating markdown files or updating the translation to keep it up to date with latest changes.
