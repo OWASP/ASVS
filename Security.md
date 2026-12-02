@@ -6,7 +6,7 @@ We aim to reply within **3** days of receiving your finding. If a finding is acc
 
 ## Reporting Guidelines
 
-Email jim@owasp.org with the following information:
+Email josh.grossman@owasp.org with the following information:
 
 1. Name / affiliation
 2. Vulnerability description
@@ -21,6 +21,3 @@ At this time, only the following versions of **ASVS** are supported:
 | ------- | ------------------ |
 | 5.0.x   | :white_check_mark: |
 | 4.0.x   | :white_check_mark: |
-
-## Our security acknowledgments page
-Acknowledgments: https://github.com/OWASP/ASVS/blob/master/hall_of-fame.md
