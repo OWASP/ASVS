@@ -49,20 +49,22 @@ Tags will start with either:
 The following tags will be used, their meaning should be clear and they will be added to the start of the requirement description.
 
 * Patch tags:
-  * `[P:WEAKENED]`
-  * `[P:DELETED]`
-  * `[P:WORDING]`
+  * `[P:WEAKENED]` (Makes a requirement easier to comply with)
+  * `[P:WIDENED]` (Provides more ways to validate a requirement)
+  * `[P:DELETED]` (Removes a requirement from the standard)
+  * `[P:WORDING]` (Revises a requirement’s wording without changing its meaning)
+  * `[P:GRAMMAR]` (Makes a minimal grammatical correction to a requirement)
 * Minor tags:
-  * `[I:ADDED]`
-  * `[I:STRENGTHENED]`
-  * `[I:TRANSFORMED]` (This means the meaning has been entirely changed)
-  * `[I:MERGED_TO x.y.z ]` (ID defines where the requirement has gone)
-  * `[I:MERGED_FROM x.y.z, x.y.w]` (IDs define which requirements have been merged into the current one)
-  * `[I:SPLIT_TO x.y.z, x.y.w]` (IDs define where the requirement has been split to)
-  * `[I:SPLIT_FROM x.y.z]` (This is like an addition except that the ID defines where the requirement has been split from)
+  * `[I:ADDED]` (Introduces a requirement that was absent from the standard)
+  * `[I:STRENGTHENED]` (Makes a requirement more stringent and may require extra work to comply)
+  * `[I:TRANSFORMED]` (Changes the meaning of a requirement entirely)
+  * `[I:MERGED_TO x.y.z ]` (Merges a requirement into the requirement identified by the ID)
+  * `[I:MERGED_FROM x.y.z, x.y.w]` (Incorporates the requirements identified by the IDs into this requirement)
+  * `[I:SPLIT_TO x.y.z, x.y.w]` (Splits a requirement into the requirements identified by the IDs)
+  * `[I:SPLIT_FROM x.y.z]` (Adds a requirement split from the requirement identified by the ID)
 * Major tags (not to be used until we are not going to make any more minor or patch releases before a major release):
-  * `[M:MOVED_FROM x.y.z]` (ID defines where the requirement has come from)
-  * `[M:MOVED_TO x.y.z]` (ID defines where the requirement has gone)
+  * `[M:MOVED_FROM x.y.z]` (Moves a requirement here from the location identified by the ID)
+  * `[M:MOVED_TO x.y.z]` (Moves a requirement to the location identified by the ID)
 
 ### Release process
 
