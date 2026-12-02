@@ -160,7 +160,7 @@ COPY --from=font_base /fonts/adobe-fonts /usr/share/fonts/opentype/adobe-fonts
 RUN fc-cache -f -v "/usr/share/fonts/opentype/adobe-fonts"
 USER pandoc
 
-RUN tlmgr info --list
+RUN --network=none tlmgr info --only-installed
 
 #setup the working dir for running make and creating the files
 WORKDIR /data
