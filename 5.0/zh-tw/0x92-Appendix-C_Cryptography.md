@@ -18,7 +18,7 @@
 本節提供補充說明，
 適用於 V11.1 密碼資產清單和文件。
 
-應定期發現、盤點和評估演算法、金鑰及憑證等所有密碼學資產。對於第 3 級，還應通過靜態和動態掃描，識別應用中的密碼學使用情況。SAST 和 DAST 工具可以提供幫助，但要實作更全面的覆蓋，可能還需要使用專用工具。可免費使用的工具示例包括：
+應定期發現、盤點和評估演算法、金鑰及憑證等所有密碼學資產。對於第 3 級，還應透過靜態和動態掃描，識別應用中的密碼學使用情況。SAST 和 DAST 工具可以提供幫助，但要實作更全面的覆蓋，可能還需要使用專用工具。可免費使用的工具示例包括：
 
 * [CryptoMon：使用 eBPF、以 Python 編寫的網路密碼學監控工具](https://github.com/Santandersecurityresearch/CryptoMon)
 * [Cryptobom Forge：根據 CodeQL 輸出生成完整的 CBOM](https://github.com/Santandersecurityresearch/cryptobom-forge)
@@ -41,7 +41,7 @@
 * 整數分解密碼學：RSA
 * 橢圓曲線密碼學：ECDSA、EdDSA、ECDH、MQV
 
-注意：本節以不存在可用的量子電腦為前提。如果此類電腦成為現實，後三列的估算將不再有效。
+注意：本節以不存在可用的量子電腦為前提；如果此類電腦成為現實，後三列的估算將不再有效。
 
 ## 隨機值
 
@@ -50,12 +50,12 @@
 
 | 名稱 | 版本/參考資料 | 說明 | 狀態 |
 |:-:|:-:|:-:|:-:|
-| `/dev/random` | Linux 4.8+ [（2016 年 10 月）](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=818e607b57c94ade9824dad63a96c2ea6b21baf3)，也存在於 iOS、Android 和其他基於 Linux 的 POSIX 作業系統中。基於 [RFC7539](https://datatracker.ietf.org/doc/html/rfc7539) | 使用 ChaCha20 流。在正確組態的情況下，可通過 iOS 的 [`SecRandomCopyBytes`](https://developer.apple.com/documentation/security/secrandomcopybytes(_:_:_:)?language=objc) 和 Android 的 [`SecureRandom`](https://developer.android.com/reference/java/security/SecureRandom) 使用。 | A |
+| `/dev/random` | Linux 4.8+ [（2016 年 10 月）](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=818e607b57c94ade9824dad63a96c2ea6b21baf3)，也存在於 iOS、Android 和其他基於 Linux 的 POSIX 作業系統中。基於 [RFC7539](https://datatracker.ietf.org/doc/html/rfc7539) | 使用 ChaCha20 流。在正確組態的情況下，可透過 iOS 的 [`SecRandomCopyBytes`](https://developer.apple.com/documentation/security/secrandomcopybytes(_:_:_:)?language=objc) 和 Android 的 [`SecureRandom`](https://developer.android.com/reference/java/security/SecureRandom) 使用。 | A |
 | `/dev/urandom` | Linux 核心中用於提供隨機資料的特殊檔案 | 由硬體隨機源提供高品質熵 | A |
-| `AES-CTR-DRBG` | [NIST SP800-90A](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-90Ar1.pdf) | 已用於常見實作，例如通過 [`BCRYPT_RNG_ALGORITHM`](https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers) 組態的 [Windows CNG API `BCryptGenRandom`](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptgenrandom)。 | A |
+| `AES-CTR-DRBG` | [NIST SP800-90A](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-90Ar1.pdf) | 已用於常見實作，例如透過 [`BCRYPT_RNG_ALGORITHM`](https://learn.microsoft.com/en-us/windows/win32/seccng/cng-algorithm-identifiers) 組態的 [Windows CNG API `BCryptGenRandom`](https://learn.microsoft.com/en-us/windows/win32/api/bcrypt/nf-bcrypt-bcryptgenrandom)。 | A |
 | `HMAC-DRBG` | [NIST SP800-90A](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-90Ar1.pdf) | | A |
 | `Hash-DRBG` | [NIST SP800-90A](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-90Ar1.pdf) | | A |
-| `getentropy()` | [OpenBSD](https://man.openbsd.org/getentropy.2)，也可用於 [Linux glibc 2.25+](https://man7.org/linux/man-pages/man3/getentropy.3.html) 和 [macOS 10.12+](https://support.apple.com/en-gb/guide/security/seca0c73a75b/web) | 通過簡潔的 API 直接從核心熵源獲取安全隨機位元組。該介面較為現代，可避免舊式 API 的常見問題。 | A |
+| `getentropy()` | [OpenBSD](https://man.openbsd.org/getentropy.2)，也可用於 [Linux glibc 2.25+](https://man7.org/linux/man-pages/man3/getentropy.3.html) 和 [macOS 10.12+](https://support.apple.com/en-gb/guide/security/seca0c73a75b/web) | 透過簡潔的 API 直接從核心熵源獲取安全隨機位元組。該介面較為現代，可避免舊式 API 的常見問題。 | A |
 
 HMAC-DRBG 或 Hash-DRBG 使用的底層雜湊函數必須是本標準認可用於此用途的函數。
 
@@ -111,7 +111,7 @@ AES 等區塊密碼可採用不同的工作模式。電子密碼本（ECB）等�
 
 密碼學金鑰封裝（以及相應的金鑰解封）是指使用額外的加密機制封裝現有金鑰，使原始金鑰在傳輸等過程中不會直接暴露。用於保護原始金鑰的附加金鑰稱為封裝金鑰。
 
-當需要在不可信位置保護金鑰，或通過不可信網路及應用內部傳輸敏感金鑰時，可以使用此操作。
+當需要在不可信位置保護金鑰，或透過不可信網路及應用內部傳輸敏感金鑰時，可以使用此操作。
 不過，在決定執行封裝或解封前，應認真考慮並理解原始金鑰的屬性，例如身分和用途。這項操作可能影響源系統、目標系統或應用的安全性，尤其會影響合規性，包括金鑰功能（如簽章）的稽核記錄以及適當的金鑰儲存方式。
 
 金鑰封裝必須使用 AES-256，並遵循 [NIST SP 800-38F](https://csrc.nist.gov/pubs/sp/800/38/f/final)，同時為未來的量子運算威脅做好準備。下表按優先順序列出基於 AES 的加密模式：
@@ -125,7 +125,7 @@ AES 等區塊密碼可採用不同的工作模式。電子密碼本（ECB）等�
 
 ### 具驗證性的加密
 
-除磁碟加密外，加密資料必須使用某種具驗證性的加密（AE）方案防止未經授權的篡改，通常採用帶關聯資料的具驗證性的加密（AEAD）方案。
+除磁碟加密外，加密資料必須使用某種具驗證性的加密（AE）方案防止未經授權的竄改，通常採用帶關聯資料的具驗證性的加密（AEAD）方案。
 
 應用應優先使用本標準認可的 AEAD 方案，也可以將本標準認可的加密方案與本標準認可的 MAC 演算法組合，並採用先加密後計算 MAC（Encrypt-then-MAC）的結構。
 
@@ -156,7 +156,7 @@ AES 等區塊密碼可採用不同的工作模式。電子密碼本（ECB）等�
 * 輸出長度不足 254 位元的雜湊函數無法提供足夠的抗碰撞能力，不得用於數位簽章或其他要求抗碰撞能力的場景。在其他場景中，這類函數只能用於遺留系統的相容和驗證，不得用於新的設計。
 
 | 雜湊函數 | 參考資料 | 狀態 | 限制 |
-| -------------- | ------------------------------------------------------------- |--|--|
+| ------------------ | ---------------------------------- | -------- | ------------------------------------ |
 | SHA3-512 |[FIPS 202](https://csrc.nist.gov/pubs/fips/202/final) | A | |
 | SHA-512 |[FIPS 180-4](https://csrc.nist.gov/pubs/fips/180-4/upd1/final) | A | |
 | SHA3-384 |[FIPS 202](https://csrc.nist.gov/pubs/fips/202/final) | A | |
@@ -275,7 +275,7 @@ AES 等區塊密碼可採用不同的工作模式。電子密碼本（ECB）等�
 
 ## 訊息鑑別碼（MAC）
 
-訊息鑑別碼（MAC）是一種用於驗證訊息完整性和真實性的密碼學結構。MAC 以訊息和秘密金鑰作為輸入，生成固定長度的標籤，即 MAC 值。MAC 廣泛用於 TLS/SSL 等安全通訊通訊協定，以確保通訊雙方交換的訊息真實且未被篡改。
+訊息鑑別碼（MAC）是一種用於驗證訊息完整性和真實性的密碼學結構。MAC 以訊息和秘密金鑰作為輸入，生成固定長度的標籤，即 MAC 值。MAC 廣泛用於 TLS/SSL 等安全通訊通訊協定，以確保通訊雙方交換的訊息真實且未被竄改。
 
 | MAC 演算法 | 參考資料                                                                                       | 狀態 |
 | --------------| ----------------------------------------------------------------------------------------- | -------|

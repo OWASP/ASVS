@@ -2,7 +2,7 @@
 
 ## 關於本標準
 
-應用程式安全驗證標準（Application Security Verification Standard，ASVS）收錄了一組應用程式安全要求，可供架構師、開發人員、測試人員、安全專業人員、工具廠商和使用方用於定義、建置、測試和驗證安全的應用。
+應用程式安全驗證標準（Application Security Verification Standard，ASVS）列出各項應用程式安全要求，供架構師、開發人員、測試人員、資安專業人員、工具廠商及使用方據以定義、建置、測試與驗證安全的應用程式。
 
 ## 著作權與授權
 
@@ -41,6 +41,6 @@
 
 我們已在附錄 E 中列出其他貢獻者。
 
-如果 5.x 貢獻者名單中存在署名遺漏，請在 GitHub 上提交工單，以便在後續 5.x 更新中補充。
+如果 5.x 貢獻者名單漏列了任何人，請到 GitHub 開一個 issue，方便我們在後續的 5.x 版本補上。
 
-應用程式安全驗證標準建立在 ASVS 1.0（2008）至 4.0（2019）歷屆參與者工作的基礎之上。ASVS 沿用至今的許多結構和驗證項，最初由 Andrew van der Stock、Mike Boberski、Jeff Williams、Dave Wichers 等眾多貢獻者編寫。謹向所有曾參與本專案的人致謝。早期貢獻者的完整名單請參閱各個歷史版本。
+應用程式安全驗證標準建立在 ASVS 1.0（2008）至 4.0（2019）歷屆參與者工作的基礎之上。ASVS 沿用至今的許多結構和驗證項，最初由 Andrew van der Stock、Mike Boberski、Jeff Williams、Dave Wichers 等眾多貢獻者編寫。謹向所有曾參與本專案的人致謝。早期貢獻者的完整名單請參閱歷年各版。
