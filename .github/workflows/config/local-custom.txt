@@ -124,3 +124,9 @@ Hyun
 Jeong
 Nogueira
 Wafa
+khalidwalamri
+Piotr
+Kleszcz
+Makna
+RSASSA
+reauthentication

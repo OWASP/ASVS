@@ -6,11 +6,11 @@
 
 ## Introduction
 
-### What is [OWASP](https://owasp.org/)?
+### What is OWASP?
 
 The Open Worldwide Application Security Project (OWASP) is a nonprofit organization that works to improve the security of software. It has many programs to work towards this goal. One of those programs is the ASVS.
 
-### What is the [ASVS](https://owasp.org/www-project-application-security-verification-standard/)?
+### What is the ASVS?
 
 The OWASP Application Security Verification Standard (ASVS) Project provides a basis for testing web application technical security controls and also provides developers with a list of requirements for secure development.
 
@@ -46,23 +46,25 @@ Tags will start with either:
 * `I` - The change is acceptable for a minor release
 * `P` - The change is acceptable for a patch release
 
-The following tags will be used, their meaning should be should be clear and they will be added to the start of the requirement description.
+The following tags will be used, their meaning should be clear and they will be added to the start of the requirement description.
 
 * Patch tags:
-  * `[P:WEAKENED]`
-  * `[P:DELETED]`
-  * `[P:WORDING]`
+  * `[P:WEAKENED]` (Makes a requirement easier to comply with)
+  * `[P:WIDENED]` (Provides more ways to validate a requirement)
+  * `[P:DELETED]` (Removes a requirement from the standard)
+  * `[P:WORDING]` (Revises a requirement’s wording without changing its meaning)
+  * `[P:GRAMMAR]` (Makes a minimal grammatical correction to a requirement)
 * Minor tags:
-  * `[I:ADDED]`
-  * `[I:STRENGTHENED]`
-  * `[I:TRANSFORMED]` (This means the meaning has been entirely changed)
-  * `[I:MERGED_TO x.y.z ]` (ID defines where the requirement has gone)
-  * `[I:MERGED_FROM x.y.z, x.y.w]` (IDs define which requirements have been merged into the current one)
-  * `[I:SPLIT_TO x.y.z, x.y.w]` (IDs define where the requirement has been split to)
-  * `[I:SPLIT_FROM x.y.z]` (This is like an addition except that the ID defines where the requirement has been split from)
+  * `[I:ADDED]` (Introduces a requirement that was absent from the standard)
+  * `[I:STRENGTHENED]` (Makes a requirement more stringent and may require extra work to comply)
+  * `[I:TRANSFORMED]` (Changes the meaning of a requirement entirely)
+  * `[I:MERGED_TO x.y.z ]` (Merges a requirement into the requirement identified by the ID)
+  * `[I:MERGED_FROM x.y.z, x.y.w]` (Incorporates the requirements identified by the IDs into this requirement)
+  * `[I:SPLIT_TO x.y.z, x.y.w]` (Splits a requirement into the requirements identified by the IDs)
+  * `[I:SPLIT_FROM x.y.z]` (Adds a requirement split from the requirement identified by the ID)
 * Major tags (not to be used until we are not going to make any more minor or patch releases before a major release):
-  * `[M:MOVED_FROM x.y.z]` (ID defines where the requirement has come from)
-  * `[M:MOVED_TO x.y.z]` (ID defines where the requirement has gone)
+  * `[M:MOVED_FROM x.y.z]` (Moves a requirement here from the location identified by the ID)
+  * `[M:MOVED_TO x.y.z]` (Moves a requirement to the location identified by the ID)
 
 ### Release process
 
@@ -98,7 +100,23 @@ We are most likely to immediately accept changes to surrounding text and other c
 
 ### Before you open a Pull Request
 
-Please do not open a pull request without first opening an associated issue. Please do not open an issue until you have used the search functionality to ensure that the issue has not previously been discussed and that there are no currently open issues relating to it. For example, [this link](https://github.com/OWASP/ASVS/issues?q=is%3Aissue+bcrypt) searches for issues (open and closed) related to bcrypt.
+Our goal is to keep the discussion in the related issue so everyone can follow it in one place. The pull request should reflect what was agreed in the issue. Typos and bug fixes may be exceptions.
+
+Please follow these guidelines before opening an issue or pull request.
+
+- Make sure there is a related issue before opening a pull request.
+- Before opening an issue, search both open and closed issues to see whether the topic has already been discussed or a related issue is still open. For example, [search open and closed issues for bcrypt](https://github.com/OWASP/ASVS/issues?q=is%3Aissue+bcrypt).
+
+Once there's agreement in an issue, we usually ask the person who opened it or the main contributor to submit a pull request. The **Awaiting PR** label or another clear go-ahead from a project lead indicates that the issue is ready for a pull request.
+
+It's rare for an agreed change to be waiting simply because no one has volunteered to submit a pull request.
+
+#### In summary, the steps to opening a pull request
+
+- An issue is opened.
+- Participants reach agreement in the issue.
+- The issue receives the **Awaiting PR** label or a project lead gives another clear go-ahead.
+- A contributor opens the pull request.
 
 ### Numbering changes compared to the issues.
 
@@ -122,18 +140,21 @@ If you are interested in creating a translation, here are some pointers for how 
 
 * Please first of all search the repository to see if there is already a translation for your proposed language. We currently have completed or in-progress translations in the following languages (but please search anyway in case this list is superseded!):
     * In-progress
-        * Persian (Farsi), [#3172](https://github.com/OWASP/ASVS/issues/3172)
         * Ukrainian, see [#3174](https://github.com/OWASP/ASVS/issues/3174)
-        * Simplified Chinese, see [#3191](https://github.com/OWASP/ASVS/issues/3191)
         * Spanish, see [#3238](https://github.com/OWASP/ASVS/issues/3238)
-        * Panjabi, see[#3252](https://github.com/OWASP/ASVS/issues/3252)
+        * Panjabi, see [#3252](https://github.com/OWASP/ASVS/issues/3252)
     * v5.0.0
         * [Turkish](https://github.com/OWASP/ASVS/raw/v5.0.0/5.0/tr/)
         * [Russian](https://github.com/OWASP/ASVS/raw/v5.0.0/5.0/ru/)
         * [French](https://github.com/OWASP/ASVS/raw/v5.0.0/5.0/fr/)
         * [Korean](https://github.com/OWASP/ASVS/raw/v5.0.0/5.0/ko/)
+        * [Persian (Farsi)](https://github.com/OWASP/ASVS/raw/v5.0.0/5.0/fa/)
         * [Portuguese (Brazilian)](https://github.com/OWASP/ASVS/raw/v5.0.0/5.0/pt/)
         * [Indonesian](https://github.com/OWASP/ASVS/raw/v5.0.0/5.0/id/)
+        * [Arabic](https://github.com/OWASP/ASVS/raw/v5.0.0/5.0/ar/)
+        * [Simplified Chinese](https://github.com/OWASP/ASVS/raw/v5.0.0/5.0/zh-cn/)
+        * [Traditional Chinese (Taiwan)](https://github.com/OWASP/ASVS/tree/v5.0.0/5.0/zh-tw/)
+        * [Polish](https://github.com/OWASP/ASVS/raw/v5.0.0/5.0/pl/)
 * If the language you are interested in appears, it would be great if you could reach out to the translator to see if you can help them.
 * Often there is work to do in creating markdown files or updating the translation to keep it up to date with latest changes.
 * We would request that you **specifically base your translation** on the 5.0/en folder from the **v5.0.0** branch as this is now static at the 5.0.0 version.
