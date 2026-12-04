@@ -234,7 +234,7 @@ A security strength of 112 bits or above MUST be ensured for all Key Exchange sc
 |--|--|--|:-:|
 | Finite Field Diffie-Hellman (FFDH) | L >= 3072 & N >= 256 | Yes | A |
 | Elliptic Curve Diffie-Hellman (ECDH) | f >= 256-383 | Yes | A |
-| Encrypted key transport with RSA-PKCS#1 v1.5 | | No | D |
+| Encrypted key transport with RSAES-PKCS#1 v1.5 | | No | D |
 
 Where the following parameters are:
 
@@ -302,8 +302,8 @@ Signature schemes MUST use approved key sizes and parameters per [NIST SP 800-57
 | EdDSA (Ed25519, Ed448)         | [RFC 8032](https://www.rfc-editor.org/info/rfc8032)        | A      |
 | XEdDSA (Curve25519, Curve448)  | [XEdDSA](https://signal.org/docs/specifications/xeddsa/)   | A      |
 | ECDSA (P-256, P-384, P-521)    | [FIPS 186-5](https://csrc.nist.gov/pubs/fips/186-5/final)  | A      |
-| RSASSA-PSS                   | [RFC 8017](https://www.rfc-editor.org/info/rfc8017)        | A      |
-| RSA-SSA-PKCS#1 v1.5            | [RFC 8017](https://www.rfc-editor.org/info/rfc8017)        | D      |
+| RSASSA-PSS                     | [RFC 8017](https://www.rfc-editor.org/info/rfc8017)        | A      |
+| RSASSA-PKCS#1 v1.5             | [RFC 8017](https://www.rfc-editor.org/info/rfc8017)        | D      |
 | DSA (any key size)             | [FIPS 186-4](https://csrc.nist.gov/pubs/fips/186-4/final)  | D      |
 
 ## Post-Quantum Encryption Standards
