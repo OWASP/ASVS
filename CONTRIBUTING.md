@@ -1,6 +1,6 @@
 # Contributing
 
-<img src="https://owasp.org/www-project-application-security-verification-standard/assets/images/OWASP_ASVS_Linkedin_Banner-01.jpg" width="700px">
+<img src="images/OWASP_ASVS_banner_3300x825px.jpg" width="700px">
 
 **Last Update:** This document has been updated as of the v5.0.0 release in May 2025.
 
