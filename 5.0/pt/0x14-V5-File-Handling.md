@@ -32,7 +32,7 @@ Esta seção inclui requisitos para evitar que arquivos sejam executados indevid
 | # | Descrição | Nível |
 | :---: | :--- | :---: |
 | **5.3.1** | Verifique se os arquivos carregados ou gerados por entrada não confiável e armazenados em uma pasta pública não são executados como código de programa no lado do servidor quando acessados diretamente por uma requisição HTTP. | 1 |
-| **5.3.2** | Verifique se, quando a aplicação cria caminhos de arquivo para operações de arquivo, em vez de usar nomes de arquivo enviados pelo usuário, ela usa dados gerados internamente ou confiáveis. Se os nomes de arquivo enviados pelo usuário ou os metadados do arquivo precisarem ser usados, validação e sanitização estritas devem ser aplicadas. Isso visa proteger contra ataques de path traversal, inclusão de arquivo local ou remoto (LFI, RFI) e falsificação de solicitação do lado do servidor (SSRF). | 1 |
+| **5.3.2** | Verifique se, quando a aplicação cria caminhos de arquivo para operações de arquivo, em vez de usar nomes de arquivo enviados pelo usuário, ela usa dados gerados internamente ou confiáveis. Se os nomes de arquivo enviados pelo usuário ou os metadados do arquivo precisarem ser usados, validação e sanitização estritas devem ser aplicadas. Isso visa proteger contra ataques de path traversal, inclusão de arquivo local ou remoto (LFI, RFI) e falsificação de requisição do lado do servidor (SSRF). | 1 |
 | **5.3.3** | Verifique se o processamento de arquivos no lado do servidor, como a descompactação de arquivos, ignora as informações de caminho fornecidas pelo usuário para evitar vulnerabilidades como zip slip. | 3 |
 
 ## V5.4 Download de Arquivos
@@ -50,5 +50,5 @@ Esta seção contém requisitos para mitigar riscos ao servir arquivos a serem b
 Para mais informações, veja também:
 
 * [OWASP File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)
-* [Example of using symlinks for arbitrary file read](https://hackerone.com/reports/1439593)
-* [Explanation of "Magic Bytes" from Wikipedia](https://en.wikipedia.org/wiki/List_of_file_signatures)
+* [Exemplo de uso de links simbólicos para leitura arbitrária de arquivos](https://hackerone.com/reports/1439593)
+* [Explicação de "Magic Bytes" na Wikipedia](https://en.wikipedia.org/wiki/List_of_file_signatures)
