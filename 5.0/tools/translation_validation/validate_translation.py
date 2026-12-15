@@ -55,6 +55,9 @@ def main() -> int:
         return 1
 
     md_files = sorted(original_dir.glob("*.md"))
+    if not md_files:
+        print(f"❌ No source Markdown chapters found in: {original_dir}")
+        return 1
 
     # Collect per-file results for summary
     results = []  # each item: {file, missing, req, struct}
