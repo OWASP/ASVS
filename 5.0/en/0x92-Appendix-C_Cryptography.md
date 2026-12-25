@@ -230,11 +230,11 @@ for V11.6 Public Key Cryptography.
 
 A security strength of 112 bits or above MUST be ensured for all Key Exchange schemes, and their implementation MUST follow the parameter choices in the following table.
 
-| Scheme | Domain Parameters | Forward Secrecy |Status |
-|--|--|--|:-:|
-| Finite Field Diffie-Hellman (FFDH) | L >= 3072 & N >= 256 | Yes | A |
-| Elliptic Curve Diffie-Hellman (ECDH) | f >= 256-383 | Yes | A |
-| Encrypted key transport with RSA-PKCS#1 v1.5 | | No | D |
+| Scheme | Domain Parameters | Status |
+|--|--|:-:|
+| Finite Field Diffie-Hellman (FFDH) | L >= 3072 & N >= 256 | A |
+| Elliptic Curve Diffie-Hellman (ECDH) | f >= 256-383 | A |
+| Encrypted key transport with RSA-PKCS#1 v1.5 | | D |
 
 Where the following parameters are:
 
@@ -243,6 +243,8 @@ Where the following parameters are:
 * f is the range of key sizes for ECC.
 
 Any new implementation MUST NOT use any scheme that is NOT compliant with [NIST SP 800-56A](https://csrc.nist.gov/pubs/sp/800/56/a/r3/final) & [B](https://csrc.nist.gov/pubs/sp/800/56/b/r2/final) and [NIST SP 800-77](https://csrc.nist.gov/pubs/sp/800/77/r1/final). Specifically, IKEv1 MUST NOT be used in production.
+
+Forward secrecy depends on the key-establishment construction and key lifecycle rather than on the underlying algorithm alone. Authenticated ephemeral Diffie-Hellman (FFDH or ECDH), where both parties contribute ephemeral key pairs and securely destroy the ephemeral private keys after use, can provide forward secrecy against later compromise of long-term keys. Static and ephemeral-static Diffie-Hellman configurations do not provide equivalent protection against compromise of static key-agreement private keys. Similarly, RSA key transport typically relies on a static, long-lived RSA private key and therefore does not provide forward secrecy.
 
 ### Diffie-Hellman groups
 
