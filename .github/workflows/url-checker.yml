@@ -15,12 +15,15 @@ on:
       - '.github/workflows/config/url-checker-config.json'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   markdown-link-check:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
 
@@ -30,11 +33,17 @@ jobs:
       - name: Detect URL-checker workflow or configuration changes
         if: github.event_name == 'pull_request'
         id: config
-        uses: tj-actions/changed-files@v47
-        with:
-          files: |
-            .github/workflows/url-checker.yml
-            .github/workflows/config/url-checker-config.json
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          changed=$(git diff --name-only --diff-filter=ACMRT "origin/${BASE_REF}..." -- \
+            .github/workflows/url-checker.yml \
+            .github/workflows/config/url-checker-config.json)
+          if [ -n "$changed" ]; then
+            echo "any_changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "any_changed=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Determine files to check
         id: files

@@ -21,15 +21,20 @@ on:
       - '.github/workflows/config/local-custom.txt'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   spellcheck:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
 
       - name: Set up Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '20'
 
@@ -41,33 +46,44 @@ jobs:
       - name: Get changed files (PR only)
         if: github.event_name == 'pull_request'
         id: files
-        uses: tj-actions/changed-files@v47
-        with:
-          files: |
-            5.0/en/**/*.md
-            *.md
-          separator: '\n'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          changed=$(git diff --name-only --diff-filter=ACMRT "origin/${BASE_REF}..." -- ':(glob)5.0/en/**/*.md' ':(glob)*.md')
+          if [ -n "$changed" ]; then
+            echo "any_changed=true" >> "$GITHUB_OUTPUT"
+            echo "changed_files<<EOF" >> "$GITHUB_OUTPUT"
+            printf '%s\n' "$changed" >> "$GITHUB_OUTPUT"
+            echo "EOF" >> "$GITHUB_OUTPUT"
+          else
+            echo "any_changed=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Detect spell-check workflow or configuration changes
         if: github.event_name == 'pull_request'
         id: config
-        uses: tj-actions/changed-files@v47
-        with:
-          files: |
-            .github/workflows/spell-check.yml
-            .github/workflows/config/cspell.json
-            .github/workflows/config/local-custom.txt
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          changed=$(git diff --name-only --diff-filter=ACMRT "origin/${BASE_REF}..." -- \
+            .github/workflows/spell-check.yml \
+            .github/workflows/config/cspell.json \
+            .github/workflows/config/local-custom.txt)
+          if [ -n "$changed" ]; then
+            echo "any_changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "any_changed=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Run cspell on changed files (PR)
         if: github.event_name == 'pull_request' && steps.config.outputs.any_changed != 'true' && steps.files.outputs.any_changed == 'true'
+        env:
+          CHANGED_FILES: ${{ steps.files.outputs.changed_files }}
         run: |
-          # Convert literal '\n' to real newlines for safe file splitting
-          files_string="${{ steps.files.outputs.all_changed_files }}"
-          files_string="${files_string//\\n/$'\n'}"
           files=()
           while IFS= read -r file; do
             [ -n "$file" ] && files+=("$file")
-          done <<< "$files_string"
+          done <<< "$CHANGED_FILES"
           # Exit early if no files to check
           if [ ${#files[@]} -eq 0 ]; then
             echo "No files to check."
